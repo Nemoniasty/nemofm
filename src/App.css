@@ -1,0 +1,28 @@
+@font-face {
+  font-family: 'JetBrainsMono Nerd Font';
+  src: url('./assets/fonts/JetBrainsMonoNerdFont-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+*{
+    background-color: #2B303B;
+    color: white;
+}
+body {
+  font-family: 'JetBrainsMono Nerd Font', monospace;
+}
+.fileItem{
+    user-select: none;
+    &:hover{
+        background-color: #34393B;
+    }
+}
+.clickableFileItem{
+    cursor: pointer;
+    user-select: none;
+    &:hover{
+        background-color: #34393B;
+    }
+}
