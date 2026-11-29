@@ -13,13 +13,14 @@
 body {
   font-family: 'JetBrainsMono Nerd Font', monospace;
 }
-.fileItem{
+.file{
     user-select: none;
     &:hover{
         background-color: #34393B;
     }
 }
-.clickableFileItem{
+.directory,
+.dir{
     cursor: pointer;
     user-select: none;
     &:hover{
