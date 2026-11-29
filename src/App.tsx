@@ -5,6 +5,8 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import { useUserCss } from "./hooks/useUserCss";
 
+import FileContextMenu from "./FileContextMenu";
+
 interface FileEntry {
     name: String,
     is_dir: boolean,
@@ -112,15 +114,7 @@ function App(){
                         <input
                             type="text"
                             style={{color: isValidDir ? "white" : "red"}}
-                            value={pathString} 
-                            // onChange={e=>{
-                            //     const newPath = e.currentTarget.value.endsWith("/")
-                            //         ? e.currentTarget.value.slice(0, -1)
-                            //         : e.currentTarget.value;
-
-                            //     setPathString(newPath);
-                            //     setPath(newPath.split("/"));
-                            // }}
+                            value={pathString}
                             onChange={e => {
                                 setPathString(e.currentTarget.value);
                             }}
@@ -130,7 +124,6 @@ function App(){
                                 if(!(await isDir(newPath))) return;
                                 setPath(
                                     newPath.split("/").filter((segment, index) => {
-                                        // Preserve the initial empty segment for absolute paths
                                         return segment !== "" || index === 0;
                                     })
                                 );
@@ -147,27 +140,28 @@ function App(){
                 <main className="h-100 flex-grow-1 px-3 py-1">
                     {files.map((file,index) => {
                         return (
-                            <div 
-                                key={index}
-                                // className="clickableFileItem"
-                                className={file.is_dir?"dir":"file"}
-                                onClick={()=>{
-                                    if(file.is_dir){
-                                        const dir = file.name.toString();
-                                        console.log("|DEBUG| clicked on: ",[...path,dir])
-                                        setPath([...path,dir]);
-                                    }
-                                }}
-                                onContextMenu={async e => {
-                                    e.preventDefault();
+                            <FileContextMenu path={pathString+"/"+file.name.toString()}>
+                                <div 
+                                    key={index}
+                                    className={file.is_dir?"dir":"file"}
+                                    onClick={()=>{
+                                        if(file.is_dir){
+                                            const dir = file.name.toString();
+                                            console.log("|DEBUG| clicked on: ",[...path,dir])
+                                            setPath([...path,dir]);
+                                        }
+                                    }}
+                                    onContextMenu={async e => {
+                                        e.preventDefault();
 
-                                    const copied = pathString+"/"+file.name.toString();
-                                    await navigator.clipboard.writeText(copied);
-                                    console.log("Copied:", copied);
-                                }}
-                                >
-                                {file.is_dir ? file.name+"/" : file.name}
-                            </div>);
+                                        // const copied = pathString+"/"+file.name.toString();
+                                        // await navigator.clipboard.writeText(copied);
+                                        // console.log("Copied:", copied);
+                                    }}
+                                    >
+                                    {file.is_dir ? file.name+"/" : file.name}
+                                </div>
+                            </FileContextMenu>);
                     })}
                 </main>
             </section>
